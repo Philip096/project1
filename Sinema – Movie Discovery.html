@@ -314,6 +314,158 @@ body {
   box-shadow: 0 0 14px rgba(162, 35, 120, .4);
   text-shadow: 0 0 5px rgba(255, 209, 102, .35);
 }
+
+/* ---------- SINEMA ACCOUNT ---------- */
+
+#authModal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.78);
+  backdrop-filter: blur(12px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  z-index: 50;
+}
+
+#authModal.open {
+  display: flex;
+}
+
+.auth-box {
+  width: 100%;
+  max-width: 430px;
+  padding: 30px;
+  border-radius: 22px;
+  background: linear-gradient(
+    145deg,
+    #21163d,
+    #171126
+  );
+  border: 1px solid rgba(167,139,250,.35);
+  box-shadow: 0 20px 70px rgba(0,0,0,.55);
+  color: #fff;
+  position: relative;
+}
+
+.auth-logo {
+  text-align: center;
+  font-size: 30px;
+  font-weight: 900;
+  margin-bottom: 5px;
+  background: linear-gradient(135deg,#ec4899,#a78bfa);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.auth-subtitle {
+  text-align: center;
+  color: #aaa1c8;
+  margin-bottom: 24px;
+  font-size: 14px;
+}
+
+.auth-tabs {
+  display: flex;
+  gap: 8px;
+  padding: 5px;
+  border-radius: 12px;
+  background: #100c20;
+  margin-bottom: 22px;
+}
+
+.auth-tabs button {
+  flex: 1;
+  border: 0;
+  padding: 10px;
+  border-radius: 9px;
+  background: transparent;
+  color: #aaa1c8;
+  cursor: pointer;
+}
+
+.auth-tabs button.active {
+  background: linear-gradient(135deg,#7c3aed,#ec4899);
+  color: white;
+  font-weight: 700;
+}
+
+.auth-form {
+  display: grid;
+  gap: 13px;
+}
+
+.auth-form label {
+  color: #d8d0ef;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.auth-form input {
+  width: 100%;
+  padding: 12px 14px;
+  margin-top: 6px;
+  border-radius: 11px;
+  border: 1px solid #45365f;
+  background: #100c20;
+  color: white;
+  outline: none;
+}
+
+.auth-form input:focus {
+  border-color: #a78bfa;
+  box-shadow: 0 0 0 3px rgba(167,139,250,.15);
+}
+
+.auth-submit {
+  margin-top: 8px;
+  padding: 13px;
+  border: 0;
+  border-radius: 11px;
+  background: linear-gradient(135deg,#7c3aed,#ec4899);
+  color: white;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.auth-submit:disabled {
+  opacity: .6;
+  cursor: wait;
+}
+
+.auth-message {
+  min-height: 20px;
+  text-align: center;
+  font-size: 13px;
+  color: #f9a8d4;
+}
+
+.auth-close {
+  position: absolute;
+  top: 13px;
+  right: 15px;
+  border: 0;
+  background: transparent;
+  color: #aaa1c8;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+#accountBtn {
+  background: linear-gradient(135deg,#7c3aed,#ec4899);
+  border: 0;
+  color: white;
+  font-weight: 700;
+}
+
+@media(max-width:480px) {
+  .auth-box {
+    padding: 24px 18px;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -360,11 +512,69 @@ body {
   <option value="title-desc">Z–A</option>
 </select>
 <button class="chip" id="wl">♥ Watchlist</button>
+<button class="chip" id="accountBtn">Sign In</button>
 </div>
 <div class="chips" id="chips"></div>
 </header>
 <main><div id="forYou"></div><div class="meta" id="meta"></div><div class="grid" id="grid"></div><div style="text-align:center;margin-top:24px"><button class="btn" id="more" style="display:none">Show more</button></div></main>
 <div id="modal"><div class="box" id="box"></div></div>
+
+<div id="authModal">
+  <div class="auth-box">
+    <button class="auth-close" id="authClose">×</button>
+
+    <div class="auth-logo">Sinema</div>
+    <div class="auth-subtitle">
+      Your personal movie universe
+    </div>
+
+    <div class="auth-tabs">
+      <button id="loginTab" class="active">Sign In</button>
+      <button id="registerTab">Create Account</button>
+    </div>
+
+    <form class="auth-form" id="authForm">
+      <div id="usernameField" hidden>
+        <label>
+          Username
+          <input name="username" minlength="3" maxlength="30"
+            autocomplete="username">
+        </label>
+      </div>
+
+      <div id="emailField" hidden>
+        <label>
+          Email
+          <input name="email" type="email"
+            autocomplete="email">
+        </label>
+      </div>
+
+      <div id="identityField">
+        <label>
+          Username or Email
+          <input name="identity" autocomplete="username">
+        </label>
+      </div>
+
+      <div>
+        <label>
+          Password
+          <input name="password" type="password"
+            minlength="8" autocomplete="current-password"
+            required>
+        </label>
+      </div>
+
+      <button class="auth-submit" id="authSubmit" type="submit">
+        Sign In
+      </button>
+
+      <div class="auth-message" id="authMessage"></div>
+    </form>
+  </div>
+</div>
+
 <button class="fab" id="fab">✨ Find my taste</button>
 <div id="chat"><div class="ch"><span>Reel · your movie matchmaker</span><button class="btn" id="cx" style="padding:3px 10px">✕</button></div><div id="msgs"></div><div class="cin"><input id="cin" placeholder="Type your answer…" autocomplete="off"><button class="btn pri" id="send">Send</button></div></div>
 
@@ -375,8 +585,6 @@ const jw=(()=>{const p=(navigator.language||"en-US").split("-");let c=(p[1]||p[0
 let M=[];
 let genres=["All"];
 let shown=12,genre="All",type="all",q="",sort="year",onlyWL=false,wl=new Set();
-try{wl=new Set(JSON.parse(localStorage.getItem("wl")||"[]"))}catch(e){}
-const save=()=>{try{localStorage.setItem("wl",JSON.stringify([...wl]))}catch(e){}};
 const hue=s=>{let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))%360;return h};
 const grad=t=>{const h=hue(t);return `radial-gradient(circle at 72% 24%,hsla(${(h+120)%360},85%,70%,.38),transparent 55%),linear-gradient(160deg,hsl(${h},60%,42%),hsl(${(h+50)%360},65%,22%))`};
 
@@ -429,7 +637,7 @@ function render(){
   $("wl").textContent="♥ Watchlist ("+wl.size+")";
 }
 
-/* ---------- Views and reviews ---------- */
+/* ---------- Views and MySQL reviews ---------- */
 
 function getViews(title) {
   try {
@@ -450,24 +658,15 @@ function addView(title) {
   }
 }
 
-function getReviews(title) {
-  try {
-    return JSON.parse(
-      localStorage.getItem("reviews_" + title) || "[]"
-    );
-  } catch(e) {
-    return [];
-  }
-}
-
 function reviewsHTML(title) {
-  const reviews = getReviews(title);
-
   return `
-    <div class="reviews">
-      <h3>⭐ Reviews (${reviews.length})</h3>
+    <div class="reviews" id="reviewsContainer"
+         data-title="${esc(title)}">
+
+      <h3>⭐ Reviews (0)</h3>
 
       <form class="review-form" data-review="${esc(title)}">
+
         <select name="rating" required>
           <option value="5">⭐⭐⭐⭐⭐ - Excellent</option>
           <option value="4">⭐⭐⭐⭐ - Very good</option>
@@ -487,25 +686,85 @@ function reviewsHTML(title) {
       </form>
 
       <div class="review-list">
-        ${reviews.length ? reviews.slice().reverse().map(r => `
-          <div class="review-item">
-            <strong>${"⭐".repeat(r.rating)}</strong>
-            <p>${esc(r.comment)}</p>
-            <div class="review-date">${esc(r.date)}</div>
-          </div>
-        `).join("") : `
-          <div class="meta">No reviews yet. Be the first!</div>
-        `}
+        <div class="meta">Loading reviews...</div>
       </div>
+
     </div>
   `;
 }
 
-document.addEventListener("submit", e => {
+async function loadReviews(title) {
+  const container = $("reviewsContainer");
+
+  if (!container || container.dataset.title !== title) return;
+
+  try {
+    const response = await fetch(
+      "api/reviews.php?movie_title=" + encodeURIComponent(title),
+      { credentials: "same-origin" }
+    );
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.error || "Could not load reviews.");
+    }
+
+    const currentContainer = $("reviewsContainer");
+
+    if (!currentContainer ||
+        currentContainer.dataset.title !== title) return;
+
+    const reviews = data.reviews || [];
+
+    currentContainer.querySelector("h3").textContent =
+      "⭐ Reviews (" + reviews.length + ")";
+
+    currentContainer.querySelector(".review-list").innerHTML =
+      reviews.length
+        ? reviews.map(r => `
+            <div class="review-item">
+
+              <strong>
+                ${esc(r.username)}
+                · ${"⭐".repeat(Number(r.rating))}
+              </strong>
+
+              <p>${esc(r.comment)}</p>
+
+              <div class="review-date">
+                ${esc(String(r.created_at || "").slice(0, 10))}
+              </div>
+
+            </div>
+          `).join("")
+        : `<div class="meta">No reviews yet. Be the first!</div>`;
+
+  } catch(error) {
+    console.error("Could not load reviews:", error);
+
+    const currentContainer = $("reviewsContainer");
+
+    if (currentContainer &&
+        currentContainer.dataset.title === title) {
+      currentContainer.querySelector(".review-list").innerHTML =
+        `<div class="meta">Could not load reviews.</div>`;
+    }
+  }
+}
+
+document.addEventListener("submit", async e => {
   const form = e.target.closest(".review-form");
   if (!form) return;
 
   e.preventDefault();
+
+  if (!currentUser) {
+    openAuth();
+    $("authMessage").textContent =
+      "Please sign in to write a review.";
+    return;
+  }
 
   const title = form.dataset.review;
   const comment = form.elements.comment.value.trim();
@@ -513,28 +772,73 @@ document.addEventListener("submit", e => {
 
   if (!comment) return;
 
-  const reviews = getReviews(title);
-
-  reviews.push({
-    rating,
-    comment,
-    date: new Date().toLocaleDateString()
-  });
+  const button = form.querySelector('button[type="submit"]');
+  button.disabled = true;
+  button.textContent = "Saving...";
 
   try {
-    localStorage.setItem(
-      "reviews_" + title,
-      JSON.stringify(reviews)
-    );
-  } catch(err) {
-    alert("Could not save your review.");
-    return;
+    const response = await fetch("api/reviews.php", {
+      method: "POST",
+      credentials: "same-origin",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        action: "save",
+        movie_title: title,
+        rating: rating,
+        comment: comment
+      })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.error || "Could not save review.");
+    }
+
+    form.elements.comment.value = "";
+
+    await loadReviews(title);
+
+  } catch(error) {
+    alert(error.message);
+
+  } finally {
+    button.disabled = false;
+    button.textContent = "Submit review";
   }
-
-  open_(title);
 });
+/* ---------- MySQL WATCH HISTORY ---------- */
 
+async function saveWatchHistory(title) {
+
+  if (!currentUser) return;
+
+  try {
+    const response = await fetch("api/watch_history.php", {
+      method: "POST",
+      credentials: "same-origin",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        movie_title: title
+      })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.error || "Could not save watch history.");
+    }
+
+  } catch(error) {
+    console.error("Could not save watch history:", error);
+  }
+}
 function open_(t){
+  saveWatchHistory(t);
   const m=M.find(x=>x.title===t);
   if(!m)return;
 
@@ -544,14 +848,99 @@ function open_(t){
 </div>
 
 ${reviewsHTML(m.title)}<div class="btns"><button class="btn pri" data-w="${esc(m.title)}">${wl.has(m.title)?"Remove from watchlist":"Add to watchlist"}</button><a class="btn" target="_blank" rel="noopener noreferrer" href="https://www.justwatch.com/${jw}/search?q=${encodeURIComponent(m.title)}">▶ Where to watch</a><a class="btn" target="_blank" rel="noopener noreferrer" href="${m.trailer?esc(m.trailer):'https://www.youtube.com/results?search_query='+encodeURIComponent(m.title+' '+m.year+' official trailer')}">Trailer</a><button class="btn" id="x">Close</button></div></div>`;
-  $("modal").classList.add("open");
+  $("modal").classList.add("open");loadReviews(t);
 }
 
 const close_=()=>$("modal").classList.remove("open");
+/* ---------- MySQL WATCHLIST ---------- */
+
+async function loadFavorites() {
+  if (!currentUser) {
+    wl.clear();
+    render();
+    return;
+  }
+
+  try {
+    const response = await fetch("api/favorites.php", {
+      credentials: "same-origin"
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.error || "Could not load watchlist.");
+    }
+
+    wl = new Set(
+      (data.favorites || []).map(item => item.movie_title)
+    );
+
+    render();
+
+  } catch(error) {
+    console.error("Could not load watchlist:", error);
+  }
+}
+
+async function toggleFavorite(title) {
+
+  if (!currentUser) {
+    openAuth();
+    $("authMessage").textContent =
+      "Please sign in to use your Watchlist.";
+    return;
+  }
+
+  const adding = !wl.has(title);
+
+  try {
+    const response = await fetch("api/favorites.php", {
+      method: "POST",
+      credentials: "same-origin",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        action: adding ? "add" : "remove",
+        movie_title: title
+      })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.error || "Watchlist update failed.");
+    }
+
+    if (adding) {
+      wl.add(title);
+    } else {
+      wl.delete(title);
+    }
+
+    render();
+
+    const watchButton = document.querySelector("[data-w]");
+
+    if (watchButton) {
+      watchButton.textContent = adding
+        ? "Remove from watchlist"
+        : "Add to watchlist";
+    }
+
+  } catch(error) {
+    alert(error.message);
+  }
+}
 document.addEventListener("click",e=>{
   const c=e.target.closest(".chip[data-g]");if(c){genre=c.dataset.g;shown=12;chips();render();return}
   const k=e.target.closest(".card");if(k){open_(k.dataset.t);return}
-  const w=e.target.closest("[data-w]");if(w){const t=w.dataset.w;wl.has(t)?wl.delete(t):wl.add(t);save();open_(t);render();return}
+    const w=e.target.closest("[data-w]");
+  if(w){
+    toggleFavorite(w.dataset.w);
+    return;
+  }
   if(e.target.id==="x"||e.target.id==="modal")close_();
 });
 $("home").onclick=()=>{
@@ -762,6 +1151,183 @@ $("cx").onclick=()=>$("chat").classList.remove("open");
 $("send").onclick=userSend;
 $("cin").addEventListener("keydown",e=>{if(e.key==="Enter")userSend()});
 document.addEventListener("click",e=>{if(e.target.id==="redo")retake()});
+
+/* ---------- SINEMA ACCOUNT SYSTEM ---------- */
+
+let currentUser = null;
+let authMode = "login";
+
+function setAuthMode(mode) {
+  authMode = mode;
+
+  const isRegister = mode === "register";
+
+  $("loginTab").classList.toggle("active", !isRegister);
+  $("registerTab").classList.toggle("active", isRegister);
+
+  $("usernameField").hidden = !isRegister;
+  $("emailField").hidden = !isRegister;
+  $("identityField").hidden = isRegister;
+
+  $("usernameField").querySelector("input").required = isRegister;
+  $("emailField").querySelector("input").required = isRegister;
+  $("identityField").querySelector("input").required = !isRegister;
+
+  $("authForm").elements.password.autocomplete =
+    isRegister ? "new-password" : "current-password";
+
+  $("authSubmit").textContent =
+    isRegister ? "Create Account" : "Sign In";
+
+  $("authMessage").textContent = "";
+  $("authForm").reset();
+}
+
+function openAuth() {
+  setAuthMode("login");
+  $("authModal").classList.add("open");
+}
+
+function closeAuth() {
+  $("authModal").classList.remove("open");
+}
+
+$("accountBtn").onclick = async () => {
+  if (!currentUser) {
+    openAuth();
+    return;
+  }
+
+  if (!confirm("Do you want to sign out?")) return;
+
+  try {
+    const response = await fetch("api/logout.php", {
+      method: "POST"
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.error || "Logout failed.");
+    }
+
+    currentUser = null;
+
+    wl.clear();
+
+    updateAccountButton();
+    render();
+
+  } catch (error) {
+    alert(error.message);
+  }
+};
+
+$("authClose").onclick = closeAuth;
+
+$("authModal").addEventListener("click", e => {
+  if (e.target === $("authModal")) closeAuth();
+});
+
+$("loginTab").onclick = () => setAuthMode("login");
+$("registerTab").onclick = () => setAuthMode("register");
+
+async function loadCurrentUser() {
+  try {
+    const response = await fetch("api/me.php");
+    const data = await response.json();
+
+    currentUser = data.loggedIn ? data.user : null;
+
+    updateAccountButton();
+
+    await loadFavorites();
+
+  } catch (error) {
+    console.error("Could not check account:", error);
+  }
+}
+
+function updateAccountButton() {
+  if (currentUser) {
+    $("accountBtn").textContent =
+      "👤 " + currentUser.username + " · Sign Out";
+  } else {
+    $("accountBtn").textContent = "Sign In";
+  }
+}
+
+$("authForm").addEventListener("submit", async e => {
+  e.preventDefault();
+
+  const form = e.currentTarget;
+  const submitButton = $("authSubmit");
+  const message = $("authMessage");
+
+  const formData = new FormData(form);
+
+  let endpoint;
+  let payload;
+
+  if (authMode === "register") {
+    endpoint = "api/register.php";
+
+    payload = {
+      username: formData.get("username"),
+      email: formData.get("email"),
+      password: formData.get("password")
+    };
+
+  } else {
+    endpoint = "api/login.php";
+
+    payload = {
+      identity: formData.get("identity"),
+      password: formData.get("password")
+    };
+  }
+
+  submitButton.disabled = true;
+  message.textContent = "Please wait...";
+
+  try {
+    const response = await fetch(endpoint, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify(payload)
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.error || data.message || "Something went wrong.");
+    }
+
+    await loadCurrentUser();
+
+    if (!currentUser) {
+      throw new Error("Account created, but the session could not be verified. Please sign in.");
+    }
+
+    message.textContent = "Welcome, " + currentUser.username + "!";
+
+    setTimeout(() => {
+      closeAuth();
+      form.reset();
+    }, 800);
+
+  } catch (error) {
+    message.textContent = error.message;
+
+  } finally {
+    submitButton.disabled = false;
+  }
+});
+
+// Check whether the visitor already has an active session.
+loadCurrentUser();
 
 async function init(){
   try{
