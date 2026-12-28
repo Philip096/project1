@@ -1,1 +1,7 @@
-# Ignore files and folders here later
+# Local configuration and secrets
+api/config.php
+.env
+
+# Local development
+.DS_Store
+Thumbs.db
