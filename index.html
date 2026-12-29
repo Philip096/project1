@@ -580,7 +580,11 @@ body {
 
 <script>
 const $=id=>document.getElementById(id);
-const API_BASE = "https://sinema.infinityfreeapp.com";
+
+const API_BASE = location.hostname === "localhost" || location.hostname === "127.0.0.1"
+  ? "."
+  : "https://inema-dc08ea.subp.tr";
+
 async function apiFetch(endpoint, options = {}) {
   return fetch(
     API_BASE + "/" + endpoint.replace(/^\/+/, ""),
@@ -590,6 +594,7 @@ async function apiFetch(endpoint, options = {}) {
     }
   );
 }
+
 const jw=(()=>{const p=(navigator.language||"en-US").split("-");let c=(p[1]||p[0]).toLowerCase();if(c==="en")c="us";return /^[a-z]{2}$/.test(c)?c:"us"})();
 
 let M=[];
